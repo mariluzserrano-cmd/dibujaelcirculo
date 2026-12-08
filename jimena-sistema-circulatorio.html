@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b92f4a">
+<title>Viaje por el Sistema Circulatorio</title>
+<style>
+:root{
+ --primary:#b92f4a;--secondary:#e6677b;--accent:#457fc1;
+ --paper:#fffdf8;--cream:#fff7eb;--ink:#263247;--muted:#6d7786;
+ --shadow:0 14px 34px rgba(43,53,88,.14);--radius:28px
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-rounded,"Trebuchet MS",Arial,sans-serif;color:var(--ink);
+background:radial-gradient(circle at 8% 10%,color-mix(in srgb,var(--secondary) 20%,transparent) 0 90px,transparent 92px),
+radial-gradient(circle at 93% 18%,color-mix(in srgb,var(--accent) 16%,transparent) 0 110px,transparent 112px),
+linear-gradient(180deg,#fffdf8,#f7fbff);min-height:100vh}
+.wrap{max-width:1180px;margin:auto;padding:22px}
+.hero{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border-radius:34px;padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.08);right:-70px;top:-70px}
+.kicker{font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;opacity:.9}
+h1{font-size:clamp(2.2rem,6vw,4.3rem);line-height:.98;margin:.35rem 0}
+.hero p{max-width:800px;line-height:1.5;margin:.6rem 0 0}
+.badges{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.18);padding:8px 11px;border-radius:999px;font-weight:800;font-size:.86rem}
+.card{background:rgba(255,253,248,.97);border:1px solid rgba(36,50,74,.08);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:20px}
+.intro{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}@media(max-width:780px){.intro{grid-template-columns:1fr}}
+h2{margin:.15rem 0 .45rem;color:var(--primary)}.sub{color:var(--muted);line-height:1.5;margin-top:0}
+label{font-weight:900;display:block;margin-bottom:7px}
+input[type=text],input[type=number]{width:100%;padding:13px 15px;border-radius:15px;border:2px solid #dddfe9;background:#fff;font-size:1rem;outline:none}
+input:focus{border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 12%,transparent)}
+.tip{background:linear-gradient(135deg,#fff3c8,#fff9e9);border:1px dashed #e3bc48;border-radius:20px;padding:16px;line-height:1.55}
+.progress-head{display:flex;justify-content:space-between;gap:12px;font-weight:900;margin:18px 0 8px}.track{height:14px;background:#eeeaf7;border-radius:999px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#ffc857,#71c68a,var(--secondary));transition:.35s}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media(max-width:980px){.games{grid-template-columns:1fr}}
+.game{background:#fff;border:1px solid #ece8f4;border-radius:24px;overflow:hidden;box-shadow:0 9px 24px rgba(53,47,96,.09)}
+.game-head{display:flex;justify-content:space-between;align-items:center;padding:15px 16px;gap:12px}.game-left{display:flex;gap:12px;align-items:center}
+.num{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:1000;font-size:1.15rem;background:var(--primary)}
+.gtitle{font-weight:1000;color:var(--primary);font-size:1.08rem}.gsub{font-size:.82rem;color:#7b8190;margin-top:2px}
+.embed{position:relative;padding-top:73%;background:#f4f3f8}.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.scorebox{padding:14px 16px 17px;background:#fffdf8;border-top:1px solid #eee9e1;display:grid;grid-template-columns:1fr 130px;gap:12px;align-items:end}
+.scorebox small{display:block;color:var(--muted);margin-top:5px;line-height:1.3}.scorestatus{font-weight:900;color:var(--primary);margin-top:6px}
+@media(max-width:520px){.scorebox{grid-template-columns:1fr}}
+.finish{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:center}@media(max-width:760px){.finish{grid-template-columns:1fr}}
+.orb{min-height:220px;border-radius:26px;background:linear-gradient(145deg,#edf8ff,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid #d7eaf7;padding:18px}
+.big{font-size:3.8rem;font-weight:1000;color:var(--primary)}.msg{font-size:1.2rem;font-weight:1000;color:var(--primary);margin-top:8px}.mini{color:var(--muted);margin-top:5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.action{border:0;border-radius:14px;padding:13px 16px;font-weight:1000;cursor:pointer}.primary{background:var(--primary);color:#fff}.secondary{background:#ffc857;color:#674900}.soft{background:#ebeff6;color:#42506a}.action:disabled{opacity:.45;cursor:not-allowed}
+.certificate{display:none;background:#fffdf5;border:9px double #e7b636;border-radius:20px;text-align:center;padding:34px;position:relative}.cert-top{letter-spacing:.14em;font-weight:1000;color:#987220;font-size:.88rem}.certificate h3{font-size:2.3rem;color:var(--primary);margin:.35rem 0}.cert-name{font-size:2.2rem;font-weight:1000;color:var(--accent);margin:15px 0 5px}.cert-score{font-size:3rem;font-weight:1000;color:var(--primary);margin:10px 0}.cert-text{font-size:1.08rem;line-height:1.55}.cert-date{color:#727985;margin-top:12px}
+.confetti{position:fixed;top:-20px;width:10px;height:18px;z-index:9999;animation:fall linear forwards;pointer-events:none}@keyframes fall{to{transform:translate3d(var(--x),110vh,0) rotate(720deg);opacity:.95}}
+footer{text-align:center;color:#737b88;padding:26px;font-size:.82rem}
+@media print{body{background:#fff}.hero,.intro-card,.games-card,.finish-card,footer{display:none!important}.certificate{display:block!important;box-shadow:none;margin:0}@page{size:landscape;margin:.45in}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="hero">
+<div class="kicker">Ciencias · 4.º grado</div>
+<h1>❤️ Viaje por el Sistema Circulatorio</h1>
+<p>Acompaña a Jimena en un recorrido por el corazón, la sangre, los vasos sanguíneos y el recorrido de la circulación.</p>
+<div class="badges"><span class="badge">❤️ Corazón</span><span class="badge">🩸 Sangre</span><span class="badge">🔵 Vasos sanguíneos</span><span class="badge">🏅 Certificado con promedio</span></div>
+</section>
+
+<section class="card intro-card">
+<div class="intro">
+<div>
+<h2>👋 ¡Hola!</h2>
+<p class="sub">Escribe tu nombre. Después de cada juego, coloca la puntuación final que obtuviste.</p>
+<label for="studentName">Nombre del estudiante</label>
+<input id="studentName" type="text" maxlength="50" placeholder="Escribe tu nombre">
+</div>
+<div class="tip"><strong>¿Cómo funciona?</strong><br>
+1. Completa un juego.<br>
+2. Mira tu puntuación final en WordWall.<br>
+3. Escríbela aquí <strong>sobre 100</strong>.<br>
+4. El LMS calculará tu promedio automáticamente.<br><br>
+<small>Ejemplo: si obtuviste 8/10, escribe <strong>80</strong>.</small></div>
+</div>
+<div class="progress-head"><span>🌟 Progreso</span><span id="progressText">0 de 6 puntuaciones</span></div>
+<div class="track"><div class="bar" id="progressBar"></div></div>
+</section>
+
+<section class="card games-card">
+<h2>🎮 Juegos de repaso</h2>
+<p class="sub">Puedes repetir cualquier juego antes de registrar tu puntuación final.</p>
+<div class="games" id="games"></div>
+</section>
+
+<section class="card finish-card">
+<div class="finish">
+<div class="orb">
+<div class="big" id="averageBig">--</div>
+<div class="msg" id="finishMsg">Completa tus juegos</div>
+<div class="mini" id="finishSub">Tu promedio aparecerá aquí cuando registres todas las puntuaciones.</div>
+</div>
+<div>
+<h2>🏅 Resultado final</h2>
+<p class="sub">Cuando hayas escrito tu nombre y registrado todas las puntuaciones, podrás celebrar y generar tu certificado.</p>
+<div class="actions">
+<button class="action primary" id="celebrateBtn" disabled>🎉 Celebrar</button>
+<button class="action secondary" id="certificateBtn" disabled>🏅 Generar certificado</button>
+<button class="action soft" id="resetBtn">↻ Reiniciar</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="certificate card" id="certificate">
+<div class="cert-top">CERTIFICADO DE EXPLORADORA DEL SISTEMA CIRCULATORIO</div>
+<h3>❤️ Viaje por el Sistema Circulatorio</h3>
+<p class="cert-text">Se reconoce con mucha alegría a</p>
+<div class="cert-name" id="certName">Estudiante</div>
+<p class="cert-text">por completar las <strong>6 actividades de aprendizaje</strong> de 4.º grado.</p>
+<div class="cert-score" id="certScore">100/100</div>
+<p class="cert-text" id="certMessage"></p>
+<div class="cert-date" id="certDate"></div>
+<div class="actions" style="justify-content:center;margin-top:18px"><button class="action primary" onclick="window.print()">🖨️ Imprimir / Guardar certificado</button></div>
+</section>
+</div>
+<footer>Aprender también es descubrir cómo funciona nuestro cuerpo · Ciencias 4.º grado</footer>
+
+<script>
+const games=[{"title":"Sistema circulatorio y vasos sanguíneos","sub":"Corazón, sangre, arterias, venas y capilares","icon":"🫀","src":"https://wordwall.net/embed/740ea2cd5a9a4b22afb99a729db207f7?themeId=65&templateId=5&fontStackId=0"},{"title":"La sangre y sus componentes","sub":"Glóbulos, plaquetas y plasma","icon":"🩸","src":"https://wordwall.net/embed/1440d89fed47420487d86092a3c3540f?themeId=1&templateId=3&fontStackId=0"},{"title":"Partes principales del corazón","sub":"Aurículas, ventrículos y aorta","icon":"❤️","src":"https://wordwall.net/embed/504de138485f488b915fd724a06c4c87?themeId=65&templateId=3&fontStackId=0"},{"title":"El recorrido de la sangre","sub":"Pulmones, corazón y cuerpo","icon":"🔄","src":"https://wordwall.net/embed/811a1b07d32b4e5fa310949b44147d3b?themeId=65&templateId=5&fontStackId=0"},{"title":"Repaso del sistema circulatorio","sub":"Integra lo aprendido","icon":"🧠","src":"https://wordwall.net/embed/b5b4822926714acb83a71883c26793ad?themeId=1&templateId=5&fontStackId=0"},{"title":"Reto final","sub":"Demuestra todo lo que aprendiste","icon":"🏆","src":"https://wordwall.net/embed/e7299b6f42dc42bc85a68be1a1f28117?themeId=69&templateId=5&fontStackId=0"}];
+const totalGames=games.length;
+const nameInput=document.getElementById('studentName');
+const gamesEl=document.getElementById('games');
+const progressBar=document.getElementById('progressBar');
+const progressText=document.getElementById('progressText');
+const averageBig=document.getElementById('averageBig');
+const finishMsg=document.getElementById('finishMsg');
+const finishSub=document.getElementById('finishSub');
+const celebrateBtn=document.getElementById('celebrateBtn');
+const certificateBtn=document.getElementById('certificateBtn');
+const certificate=document.getElementById('certificate');
+let scores={};
+
+games.forEach((g,i)=>{
+ const article=document.createElement('article');article.className='game';
+ article.innerHTML=`
+ <div class="game-head"><div class="game-left"><div class="num">${i+1}</div><div><div class="gtitle">${g.title}</div><div class="gsub">${g.sub}</div></div></div><span>${g.icon}</span></div>
+ <div class="embed"><iframe src="${g.src}" allowfullscreen></iframe></div>
+ <div class="scorebox">
+   <div><label for="score${i}">Puntuación obtenida (0–100)</label><small>Escribe el resultado final de este WordWall.</small><div class="scorestatus" id="status${i}">Pendiente</div></div>
+   <input id="score${i}" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="0–100" aria-label="Puntuación de ${g.title}">
+ </div>`;
+ gamesEl.appendChild(article);
+ const input=article.querySelector('#score'+i);
+ input.addEventListener('input',()=>{
+   const raw=input.value.trim();
+   if(raw===''){delete scores[i];document.getElementById('status'+i).textContent='Pendiente';update();return}
+   let v=Number(raw); if(!Number.isFinite(v)) return;
+   if(v<0)v=0;if(v>100)v=100;if(Number(raw)!==v) input.value=v;
+   scores[i]=v;document.getElementById('status'+i).textContent='Registrado: '+v+'/100 ✓';update();
+ });
+});
+
+nameInput.addEventListener('input',update);
+
+function avg(){
+ const vals=Object.values(scores);
+ if(vals.length!==totalGames)return null;
+ return Math.round(vals.reduce((a,b)=>a+b,0)/totalGames);
+}
+function messageFor(a){
+ if(a>=90)return ['🌟 ¡Excelente trabajo!','Demostraste un dominio excelente del repaso.'];
+ if(a>=80)return ['🎉 ¡Muy buen trabajo!','Tu esfuerzo y práctica dieron un gran resultado.'];
+ if(a>=70)return ['👏 ¡Buen trabajo!','Completaste el repaso y sigues fortaleciendo tus conocimientos.'];
+ return ['💪 ¡Sigue practicando!','Completaste todas las actividades. Cada intento te ayuda a aprender más.'];
+}
+function update(){
+ const count=Object.keys(scores).length;
+ progressText.textContent=`${count} de ${totalGames} puntuaciones`;
+ progressBar.style.width=`${(count/totalGames)*100}%`;
+ const a=avg();
+ if(a===null){averageBig.textContent='--';finishMsg.textContent='Completa tus juegos';finishSub.textContent='Tu promedio aparecerá aquí cuando registres todas las puntuaciones.'}
+ else{averageBig.textContent=a+'/100';const m=messageFor(a);finishMsg.textContent=m[0];finishSub.textContent=m[1]}
+ const ready=a!==null && nameInput.value.trim().length>0;
+ celebrateBtn.disabled=!ready;certificateBtn.disabled=!ready;save();
+}
+function confetti(count=120){
+ const colors=['#b92f4a','#e6677b','#457fc1','#ffc857','#71c68a','#4aa8e8'];
+ for(let i=0;i<count;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=colors[Math.floor(Math.random()*colors.length)];c.style.animationDuration=(2.2+Math.random()*2.4)+'s';c.style.setProperty('--x',(Math.random()*180-90)+'px');document.body.appendChild(c);setTimeout(()=>c.remove(),5000)}
+}
+function chime(){
+ try{const ctx=new(window.AudioContext||window.webkitAudioContext)();[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,ctx.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.14,ctx.currentTime+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.12+.22);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.12);o.stop(ctx.currentTime+i*.12+.24)})}catch(e){}
+}
+celebrateBtn.addEventListener('click',()=>{confetti(150);chime()});
+certificateBtn.addEventListener('click',()=>{
+ const a=avg(); if(a===null)return;
+ document.getElementById('certName').textContent=nameInput.value.trim();
+ document.getElementById('certScore').textContent=a+'/100';
+ document.getElementById('certMessage').textContent=messageFor(a)[1];
+ document.getElementById('certDate').textContent='Completado el '+new Date().toLocaleDateString('es-PR',{year:'numeric',month:'long',day:'numeric'});
+ certificate.style.display='block';certificate.scrollIntoView({behavior:'smooth',block:'center'});confetti(160);chime();
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+ if(confirm('¿Deseas borrar el nombre y todas las puntuaciones?')){
+  scores={};nameInput.value='';document.querySelectorAll('input[type=number]').forEach(x=>x.value='');document.querySelectorAll('.scorestatus').forEach(x=>x.textContent='Pendiente');certificate.style.display='none';localStorage.removeItem('jimenaCirculatorioLMS');update();window.scrollTo({top:0,behavior:'smooth'});
+ }
+});
+function save(){localStorage.setItem('jimenaCirculatorioLMS',JSON.stringify({name:nameInput.value,scores}))}
+function load(){
+ try{
+  const d=JSON.parse(localStorage.getItem('jimenaCirculatorioLMS'));if(!d)return;
+  nameInput.value=d.name||'';scores=d.scores||{};
+  Object.entries(scores).forEach(([i,v])=>{const inp=document.getElementById('score'+i);if(inp){inp.value=v;document.getElementById('status'+i).textContent='Registrado: '+v+'/100 ✓'}});
+ }catch(e){}
+}
+load();update();
+</script>
+</body>
+</html>
