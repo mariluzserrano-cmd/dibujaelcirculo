@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6a55d8">
+<title>Laboratorio de Fuerzas de Julieta · Ciencias 3.er grado</title>
+<style>
+:root{
+  --ink:#24324a;--paper:#fffdf8;--cream:#fff7e8;--purple:#6a55d8;--lav:#eee9ff;
+  --blue:#4aa8e8;--sky:#dff3ff;--pink:#ef7f9c;--yellow:#ffc857;--green:#71c68a;
+  --orange:#f38b4f;--shadow:0 14px 34px rgba(53,47,96,.14);--radius:28px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-rounded,"Trebuchet MS",Arial,sans-serif;color:var(--ink);
+background:
+radial-gradient(circle at 8% 10%,rgba(74,168,232,.18) 0 90px,transparent 92px),
+radial-gradient(circle at 93% 18%,rgba(239,127,156,.14) 0 110px,transparent 112px),
+linear-gradient(180deg,#fffdf7,#f7fbff);
+min-height:100vh}
+.wrap{max-width:1180px;margin:auto;padding:22px}
+.hero{background:linear-gradient(135deg,#5f4bcf,#8772ea);color:#fff;border-radius:34px;padding:28px;
+box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.08);right:-70px;top:-70px}
+.kicker{font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;opacity:.9}
+h1{font-size:clamp(2.3rem,6vw,4.7rem);line-height:.95;margin:.3rem 0}
+.hero p{max-width:780px;line-height:1.5;margin:.6rem 0 0}
+.badges{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.18);padding:8px 11px;border-radius:999px;font-weight:800;font-size:.86rem}
+.card{background:rgba(255,253,248,.97);border:1px solid rgba(36,50,74,.08);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:20px}
+.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+@media(max-width:780px){.intro{grid-template-columns:1fr}}
+h2{margin:.15rem 0 .45rem;color:#4d3da6}
+.sub{color:#6e7686;line-height:1.5;margin-top:0}
+label{font-weight:900;display:block;margin-bottom:7px}
+input[type=text]{width:100%;padding:14px 16px;border-radius:16px;border:2px solid #ddd8f2;background:#fff;font-size:1rem;outline:none}
+input[type=text]:focus{border-color:var(--purple);box-shadow:0 0 0 4px rgba(106,85,216,.12)}
+.tip{background:linear-gradient(135deg,#fff3c8,#fff9e9);border:1px dashed #e3bc48;border-radius:20px;padding:16px;line-height:1.55}
+.progress-head{display:flex;justify-content:space-between;gap:12px;font-weight:900;margin:18px 0 8px}
+.track{height:14px;background:#eeeaf7;border-radius:999px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--yellow),var(--green),var(--blue));transition:.35s}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:980px){.games{grid-template-columns:1fr}}
+.game{background:#fff;border:1px solid #ece8f4;border-radius:24px;overflow:hidden;box-shadow:0 9px 24px rgba(53,47,96,.09)}
+.game-head{display:flex;justify-content:space-between;align-items:center;padding:15px 16px;gap:12px}
+.game-left{display:flex;gap:12px;align-items:center}.num{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:1000;font-size:1.15rem}
+.n1{background:var(--orange)}.n2{background:var(--purple)}.n3{background:var(--blue)}.n4{background:var(--green)}
+.gtitle{font-weight:1000;color:#3b3372;font-size:1.08rem}.gsub{font-size:.82rem;color:#7b8190;margin-top:2px}
+.embed{position:relative;padding-top:73%;background:#f4f3f8}.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.complete{padding:13px 16px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fffdf8}
+.status{font-weight:900;font-size:.86rem;color:#7b8190}
+.done{border:0;border-radius:14px;padding:11px 14px;font-weight:900;cursor:pointer;background:#ece8ff;color:#5746b5;transition:.2s}
+.done:hover{transform:translateY(-1px)}.done.ok{background:var(--green);color:#173c23}
+.finish{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:center}
+@media(max-width:760px){.finish{grid-template-columns:1fr}}
+.orb{min-height:215px;border-radius:26px;background:linear-gradient(145deg,#e9f7ff,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid #d7eaf7;padding:18px}
+.big{font-size:4rem;font-weight:1000;color:#5143a0}.msg{font-size:1.2rem;font-weight:1000;color:#4b3e9e;margin-top:8px}.mini{color:#70798a;margin-top:5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button.action{border:0;border-radius:14px;padding:13px 16px;font-weight:1000;cursor:pointer}
+.primary{background:#5f4bcf;color:#fff}.secondary{background:#ffc857;color:#684b00}.soft{background:#ebeff6;color:#42506a}
+button:disabled{opacity:.45;cursor:not-allowed}
+.certificate{display:none;background:#fffdf5;border:9px double #e7b636;border-radius:20px;text-align:center;padding:34px;position:relative}
+.cert-top{letter-spacing:.14em;font-weight:1000;color:#987220;font-size:.88rem}.certificate h3{font-size:2.3rem;color:#5544ad;margin:.35rem 0}.cert-name{font-size:2.2rem;font-weight:1000;color:#e16482;margin:15px 0 5px}.cert-text{font-size:1.08rem;line-height:1.55}.cert-date{color:#727985;margin-top:12px}
+.confetti{position:fixed;top:-20px;width:10px;height:18px;z-index:9999;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translate3d(var(--x),110vh,0) rotate(720deg);opacity:.95}}
+footer{text-align:center;color:#737b88;padding:26px;font-size:.82rem}
+@media print{body{background:#fff}.hero,.intro-card,.games-card,.finish-card,footer{display:none!important}.certificate{display:block!important;box-shadow:none;margin:0}@page{size:landscape;margin:.45in}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="hero">
+  <div class="kicker">Ciencias · 3.er grado</div>
+  <h1>🔬 Laboratorio de Fuerzas de Julieta</h1>
+  <p>Aprende jugando sobre fricción, gravedad, peso y magnetismo. Completa las cuatro actividades y celebra tu trabajo como una verdadera científica curiosa.</p>
+  <div class="badges"><span class="badge">🙌 Fricción</span><span class="badge">🍎 Gravedad</span><span class="badge">🧲 Magnetismo</span><span class="badge">🏅 Certificado final</span></div>
+</section>
+
+<section class="card intro-card">
+  <div class="intro">
+    <div>
+      <h2>👋 ¡Hola, científica!</h2>
+      <p class="sub">Escribe tu nombre. Al completar los cuatro juegos podrás generar tu certificado.</p>
+      <label for="studentName">Tu nombre</label>
+      <input id="studentName" type="text" maxlength="45" placeholder="Ejemplo: Julieta Alba">
+    </div>
+    <div class="tip"><strong>¿Cómo funciona?</strong><br>1. Juega una actividad.<br>2. Cuando termines, pulsa <strong>“¡Lo completé!”</strong>.<br>3. Completa los 4 juegos.<br>4. ¡Celebra y genera tu certificado! 🎉</div>
+  </div>
+  <div class="progress-head"><span>🌟 Tu progreso</span><span id="progressText">0 de 4 completados</span></div>
+  <div class="track"><div class="bar" id="progressBar"></div></div>
+</section>
+
+<section class="card games-card">
+<h2>🎮 Juegos de repaso</h2>
+<p class="sub">Puedes repetir cada juego todas las veces que quieras.</p>
+<div class="games">
+
+<article class="game">
+<div class="game-head"><div class="game-left"><div class="num n1">1</div><div><div class="gtitle">Fricción, gravedad y peso</div><div class="gsub">Repasa las fuerzas básicas</div></div></div><span>🍎</span></div>
+<div class="embed"><iframe src="https://wordwall.net/embed/e616e85818f644b898c4fff7a75c62b8?themeId=65&templateId=5&fontStackId=0" allowfullscreen></iframe></div>
+<div class="complete"><span class="status" id="status1">Pendiente</span><button class="done" data-id="1">✓ ¡Lo completé!</button></div>
+</article>
+
+<article class="game">
+<div class="game-head"><div class="game-left"><div class="num n2">2</div><div><div class="gtitle">Magnetismo y fuerza magnética</div><div class="gsub">Aprende el vocabulario</div></div></div><span>🧲</span></div>
+<div class="embed"><iframe src="https://wordwall.net/embed/0dee99da43ae4c268bf8db117255ffa9?themeId=1&templateId=3&fontStackId=0" allowfullscreen></iframe></div>
+<div class="complete"><span class="status" id="status2">Pendiente</span><button class="done" data-id="2">✓ ¡Lo completé!</button></div>
+</article>
+
+<article class="game">
+<div class="game-head"><div class="game-left"><div class="num n3">3</div><div><div class="gtitle">¿Atrae o repele?</div><div class="gsub">Polos iguales y opuestos</div></div></div><span>↔️</span></div>
+<div class="embed"><iframe src="https://wordwall.net/embed/f8b58a06f256421f89dced47bcb4c535?themeId=50&templateId=2&fontStackId=0" allowfullscreen></iframe></div>
+<div class="complete"><span class="status" id="status3">Pendiente</span><button class="done" data-id="3">✓ ¡Lo completé!</button></div>
+</article>
+
+<article class="game">
+<div class="game-head"><div class="game-left"><div class="num n4">4</div><div><div class="gtitle">Verdadero o falso</div><div class="gsub">Reto final de ciencias</div></div></div><span>✅</span></div>
+<div class="embed"><iframe src="https://wordwall.net/embed/19489afd0226459a8971bba394292603?themeId=66&templateId=35&fontStackId=0" allowfullscreen></iframe></div>
+<div class="complete"><span class="status" id="status4">Pendiente</span><button class="done" data-id="4">✓ ¡Lo completé!</button></div>
+</article>
+
+</div>
+</section>
+
+<section class="card finish-card">
+<div class="finish">
+<div class="orb"><div class="big" id="countBig">0/4</div><div class="msg" id="finishMsg">¡Vamos paso a paso!</div><div class="mini" id="finishSub">Cada juego completado te acerca a tu certificado.</div></div>
+<div>
+<h2>🏅 Celebra tu aprendizaje</h2>
+<p class="sub">Cuando completes las cuatro actividades y escribas tu nombre, podrás celebrar y generar tu certificado de <strong>Científica Curiosa</strong>.</p>
+<div class="actions"><button class="action primary" id="celebrateBtn" disabled>🎉 Celebrar mi trabajo</button><button class="action secondary" id="certificateBtn" disabled>🏅 Generar certificado</button><button class="action soft" id="resetBtn">↻ Reiniciar</button></div>
+</div>
+</div>
+</section>
+
+<section class="certificate card" id="certificate">
+<div class="cert-top">CERTIFICADO DE CIENTÍFICA CURIOSA</div>
+<h3>🔬 Laboratorio de Fuerzas</h3>
+<p class="cert-text">Se reconoce con mucha alegría a</p>
+<div class="cert-name" id="certName">Julieta</div>
+<p class="cert-text">por completar las <strong>4 actividades de Ciencias de 3.er grado</strong> sobre fricción, gravedad, peso y magnetismo.</p>
+<p class="cert-text" style="font-weight:1000;color:#5544ad">🧲✨ ¡Seguir preguntando, observando y experimentando también es hacer ciencia! ✨🍎</p>
+<div class="cert-date" id="certDate"></div>
+<div class="actions" style="justify-content:center;margin-top:18px"><button class="action primary" onclick="window.print()">🖨️ Imprimir / Guardar certificado</button></div>
+</section>
+</div>
+<footer>Hecho para aprender jugando · Ciencias 3.er grado</footer>
+
+<script>
+const nameInput=document.getElementById('studentName');
+const buttons=[...document.querySelectorAll('.done')];
+const progressBar=document.getElementById('progressBar');
+const progressText=document.getElementById('progressText');
+const countBig=document.getElementById('countBig');
+const finishMsg=document.getElementById('finishMsg');
+const finishSub=document.getElementById('finishSub');
+const celebrateBtn=document.getElementById('celebrateBtn');
+const certificateBtn=document.getElementById('certificateBtn');
+const certificate=document.getElementById('certificate');
+let completed=new Set();
+
+function update(){
+ const n=completed.size;
+ progressText.textContent=`${n} de 4 completados`;
+ progressBar.style.width=`${(n/4)*100}%`;
+ countBig.textContent=`${n}/4`;
+ if(n===0){finishMsg.textContent="¡Vamos paso a paso!";finishSub.textContent="Cada juego completado te acerca a tu certificado."}
+ else if(n<2){finishMsg.textContent="🌱 ¡Buen comienzo!";finishSub.textContent="Ya comenzaste tu aventura científica."}
+ else if(n<4){finishMsg.textContent="⭐ ¡Vas súper bien!";finishSub.textContent="Ya completaste la mitad o más. ¡Sigue así!"}
+ else{finishMsg.textContent="🎉 ¡Lo lograste!";finishSub.textContent="Completaste los cuatro juegos. ¡Eres una Científica Curiosa!"}
+ const ready=n===4 && nameInput.value.trim().length>0;
+ celebrateBtn.disabled=!ready; certificateBtn.disabled=!ready;
+ save();
+}
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+ const id=btn.dataset.id;
+ if(completed.has(id)){completed.delete(id);btn.classList.remove('ok');btn.textContent="✓ ¡Lo completé!";document.getElementById('status'+id).textContent="Pendiente"}
+ else{completed.add(id);btn.classList.add('ok');btn.textContent="✓ Completado";document.getElementById('status'+id).textContent="¡Listo! 🌟";confetti(25)}
+ update();
+}));
+nameInput.addEventListener('input',update);
+
+function confetti(count=100){
+ const colors=['#6a55d8','#4aa8e8','#ef7f9c','#ffc857','#71c68a','#f38b4f'];
+ for(let i=0;i<count;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=colors[Math.floor(Math.random()*colors.length)];c.style.animationDuration=(2.2+Math.random()*2.4)+'s';c.style.setProperty('--x',(Math.random()*180-90)+'px');document.body.appendChild(c);setTimeout(()=>c.remove(),5000)}
+}
+function chime(){
+ try{const ctx=new(window.AudioContext||window.webkitAudioContext)();[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,ctx.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.14,ctx.currentTime+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.12+.22);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.12);o.stop(ctx.currentTime+i*.12+.24)})}catch(e){}
+}
+celebrateBtn.addEventListener('click',()=>{confetti(130);chime()});
+certificateBtn.addEventListener('click',()=>{
+ document.getElementById('certName').textContent=nameInput.value.trim();
+ document.getElementById('certDate').textContent='Completado el '+new Date().toLocaleDateString('es-PR',{year:'numeric',month:'long',day:'numeric'});
+ certificate.style.display='block';certificate.scrollIntoView({behavior:'smooth',block:'center'});confetti(150);chime();
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+ if(confirm('¿Deseas borrar el nombre y el progreso?')){completed.clear();nameInput.value='';buttons.forEach(btn=>{btn.classList.remove('ok');btn.textContent="✓ ¡Lo completé!";document.getElementById('status'+btn.dataset.id).textContent="Pendiente"});certificate.style.display='none';localStorage.removeItem('julietaFuerzasLMS');update();window.scrollTo({top:0,behavior:'smooth'})}
+});
+function save(){localStorage.setItem('julietaFuerzasLMS',JSON.stringify({name:nameInput.value,completed:[...completed]}))}
+function load(){try{const data=JSON.parse(localStorage.getItem('julietaFuerzasLMS'));if(!data)return;nameInput.value=data.name||'';completed=new Set(data.completed||[]);buttons.forEach(btn=>{if(completed.has(btn.dataset.id)){btn.classList.add('ok');btn.textContent="✓ Completado";document.getElementById('status'+btn.dataset.id).textContent="¡Listo! 🌟"}})}catch(e){}}
+load();update();
+</script>
+</body>
+</html>
