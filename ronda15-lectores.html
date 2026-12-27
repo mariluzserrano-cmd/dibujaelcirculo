@@ -81,6 +81,7 @@
     .circle strong{font-size:10px;color:#9b6843;letter-spacing:.1em;text-transform:uppercase}
     .audio{background:#f0f5f2;border:1px solid var(--line);border-radius:16px;padding:18px;margin:20px 0}
     .audio h2{font-size:23px;color:var(--pine);margin:0 0 7px}.audio p{margin:0;color:var(--muted);font-size:13px}
+    .audio.video{background:#edf5f1}.audio.video a{display:inline-block;margin-top:13px;padding:9px 15px;border-radius:99px;background:var(--pine);color:white;font-size:12px;font-weight:800;text-decoration:none}.audio.video p+p{margin-top:10px}
     .side{position:sticky;top:18px}.side h2{font-size:21px;color:var(--pine);margin:0 0 9px}.side p,.side li{font-size:12px;color:#4e6157}
     .side ol{padding-left:19px}.side li{margin:10px 0}.bookref{border-top:1px solid var(--line);padding-top:16px;margin-top:19px}
     .nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:23px}.nav a{display:inline-block;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:99px;color:var(--pine);font-weight:800;font-size:11px;padding:9px 14px}
@@ -111,6 +112,13 @@
     const pad = n => String(n).padStart(2,"0");
     const date = n => new Intl.DateTimeFormat("es-PR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(2027,0,n)));
     const art = n => `${site}/assets/ronda15/dia-${pad(n)}.${n===1?"png":"jpg"}`;
+    const videoMarkup = d => {
+      try {
+        const url = new URL(d.qrVideoUrl || "");
+        if (!["https:","http:"].includes(url.protocol)) throw Error("Enlace no disponible");
+        return '<a href="'+safe(url.href)+'" target="_blank" rel="noopener noreferrer">Ver el video de estudio del QR</a>';
+      } catch { return '<p>Enlace por incorporar cuando se comparta el c�digo QR o su direcci�n.</p>'; }
+    };
     const voiceText = d => d.secondReader ? `${safe(d.reader)} <span class="part">(I)</span> � ${safe(d.secondReader)} <span class="part">(II)</span>` : safe(d.reader);
     function renderHome(){
       document.title="Portal de lectores � Ronda 15 | Circule�os";
@@ -145,6 +153,7 @@
         <section class="block"><h2>?? �Qu� significa para mi vida?</h2><p>Al leer �${safe(d.title)}�, �qu� estoy descubriendo sobre mi manera de vivir y qu� paso concreto puedo dar hoy? Espacio para la reflexi�n original de acompa�amiento.</p></section>
         <section class="block"><h2>?? Mi oraci�n</h2><p>Espacio para una oraci�n original nacida de la lectura, con palabras propias y una invitaci�n a conversar con Dios.</p></section>
         <section class="block"><h2>? Dibuja el c�rculo</h2><div class="circle"><strong>Ejercicio en preparaci�n</strong><p>Traza un c�rculo y coloca en su centro una palabra que te dej� el tema �${safe(d.title)}�. Dibuja una hoja que salga del c�rculo y anota en ella una acci�n sencilla para practicar durante esta jornada. Podr� quedarse en tu libreta personal.</p></div></section>
+        <section class="audio video"><h2>?? Video de estudio del libro � QR</h2><p>Este espacio re�ne el recurso complementario que indica el c�digo QR del libro para esta jornada.</p>${videoMarkup(d)}</section>
         <section class="audio"><h2>?? Escucha y camina</h2><p>${d.secondReader?"Los audios de ambas partes":"El audio de esta lectura"} se incorporar�${d.secondReader?"n":""} aqu� cuando ${d.secondReader?"est�n listos":"est� listo"}. Tambi�n se reservar� espacio para los videos de acompa�amiento de la ronda.</p></section>
         <div class="nav">${n>1?`<a href="#dia-${n-1}"> D�a anterior</a>`:""}<a class="mainnav" href="#inicio">40 d�as</a>${n<40?`<a href="#dia-${n+1}">Siguiente d�a </a>`:""}</div>
       </article><aside class="side"><h2>Gu�a para la voz</h2><p><b>Asignaci�n:</b> ${voiceText(d)}</p><ol><li>Consulta el cap�tulo del d�a en tu propio ejemplar de la edici�n ampliada.</li><li>Confirma las p�ginas y, si hay dos partes, acuerda el punto de relevo con la coordinaci�n.</li><li>Verifica la cita b�blica y menciona la traducci�n que leas.</li><li>Graba con tu voz a un ritmo claro. Luego se integrar�n el audio y el acompa�amiento de la jornada.</li></ol><p class="bookref">Fuente del libro: Rick Warren, <i>Una vida con prop�sito</i>, edici�n ampliada. Las reflexiones y ejercicios del portal son acompa�amiento original de Circule�os y Circule�as.</p><div class="nav"><a href="${site}/#ronda15-dia-${n}" target="_blank" rel="noopener">Ver este d�a en el sitio ?</a></div></aside></div>
