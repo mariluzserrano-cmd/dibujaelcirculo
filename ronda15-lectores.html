@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#184b43">
-  <meta name="description" content="Portal de preparaci�n de las 15 voces de Una vida con prop�sito, Ronda 15 de Dibuja el C�rculo.">
-  <title>Portal de lectores � Ronda 15 | Circule�os</title>
+  <meta name="description" content="Portal de preparación de las 15 voces de Una vida con propósito, Ronda 15 de Dibuja el Círculo.">
+  <title>Portal de lectores · Ronda 15 | Circuleños</title>
   <style>
     :root {
       --pine:#184b43; --deep:#15382f; --teal:#408783; --sage:#85a46f;
@@ -91,16 +91,16 @@
     @media(max-width:720px){.bar-inner{padding:9px 15px}.logo{width:43px;height:43px}.brand strong{font-size:17px}.bar-actions .toplink:nth-child(2){display:none}main{padding:16px 14px 55px}.hero{padding:33px 25px;border-radius:20px}.hero .leaf{right:-30px;opacity:.3}.hero h1{font-size:43px}.notice,.sectionhead{display:block}.notice a{display:inline-block;margin-top:6px}.filters{margin-top:14px}.filters input,.filters select{width:100%;max-width:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:14px;min-height:176px}.cardtitle{font-size:17px;min-height:45px}.day-top{display:block}.datebox{display:inline-block;text-align:left;margin-top:4px}.sheet,.side{padding:18px}}
     @media(max-width:390px){.grid{grid-template-columns:1fr}.card{min-height:0}.bar-actions .toplink{padding:7px 9px;font-size:10px}}
     @media print{.bar,.back,.nav,.side,.filters{display:none!important}main{max-width:none}.sheet{box-shadow:none;border:0}.day-layout{display:block}}
-  </style>
+  .audio-slots{display:grid;gap:10px;margin-top:14px}.audio-slot{display:grid;gap:5px;border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(255,255,255,.7);color:var(--pine)}.audio-slot span{color:var(--muted);font-size:.9rem}.audio-slot a{font-size:1rem}</style>
 </head>
 <body>
   <a class="skip" href="#app">Saltar al contenido</a>
   <header class="bar"><div class="bar-inner">
-    <img class="logo" src="assets/ronda14/3ed98f73500d9828a3de.webp" alt="Logotipo de Hermanos Circule�os">
-    <div class="brand"><small>Ronda 15 � 2027</small><strong>Una vida con prop�sito</strong></div>
+    <img class="logo" src="assets/ronda14/3ed98f73500d9828a3de.webp" alt="Logotipo de Hermanos Circuleños">
+    <div class="brand"><small>Ronda 15 · 2027</small><strong>Una vida con propósito</strong></div>
     <nav class="bar-actions" aria-label="Enlaces principales">
-      <a class="toplink" href="#inicio">40 d�as</a>
-      <a class="toplink" href="https://dibujaelcirculo.temaparafilosofar.com/#ronda15">Sitio de la ronda ?</a>
+      <a class="toplink" href="#inicio">40 días</a>
+      <a class="toplink" href="https://dibujaelcirculo.temaparafilosofar.com/#ronda15">Sitio de la ronda</a>
     </nav>
   </div></header>
   <main id="app" aria-live="polite"></main>
@@ -117,16 +117,24 @@
         const url = new URL(d.qrVideoUrl || "");
         if (!["https:","http:"].includes(url.protocol)) throw Error("Enlace no disponible");
         return '<a href="'+safe(url.href)+'" target="_blank" rel="noopener noreferrer">Ver el video de estudio del QR</a>';
-      } catch { return '<p>Enlace por incorporar cuando se comparta el c�digo QR o su direcci�n.</p>'; }
+      } catch { return '<p>Enlace por incorporar cuando se comparta el código QR o su dirección.</p>'; }
     };
-    const voiceText = d => d.secondReader ? `${safe(d.reader)} <span class="part">(I)</span> � ${safe(d.secondReader)} <span class="part">(II)</span>` : safe(d.reader);
+    const audioMarkup = (reader, part, value) => {
+      const label = '<strong>'+safe(part)+' · '+safe(reader)+'</strong>';
+      try {
+        const url = new URL(value || "");
+        if (!["https:","http:"].includes(url.protocol)) throw Error("Audio no disponible");
+        return '<div class="audio-slot">'+label+'<a href="'+safe(url.href)+'" target="_blank" rel="noopener noreferrer">Escuchar la lectura</a></div>';
+      } catch { return '<div class="audio-slot">'+label+'<span>Audio pendiente de incorporar</span></div>'; }
+    };
+    const voiceText = d => d.secondReader ? `${safe(d.reader)} <span class="part">(I)</span> · ${safe(d.secondReader)} <span class="part">(II)</span>` : safe(d.reader);
     function renderHome(){
-      document.title="Portal de lectores � Ronda 15 | Circule�os";
-      app.innerHTML=`<section class="hero"><span class="leaf" aria-hidden="true"></span><div class="eyebrow">Dibuja el C�rculo � Ronda 15</div><h1>Una vida con prop�sito</h1><p>Portal de preparaci�n para las voces de nuestra comunidad. Cada hoja abre una jornada: tema, lector, imagen y espacio para incorporar la lectura y el audio cuando est�n disponibles.</p><div class="hero-meta"><span>1 de enero al 9 de febrero de 2027</span><span>40 d�as</span><span>15 voces � 3 intervenciones por persona</span></div></section>
-      <div class="notice"><span>Esta es la ronda actual. Conservamos las lecturas de <i>Oraciones peligrosas</i> en su propio archivo.</span><a href="ronda14-lectores.html#inicio">Abrir Ronda 14 ?</a></div>
-      <div class="sectionhead"><div><h2>Las hojas de la ronda</h2><p>Busca un d�a, un tema o una voz. Cinco jornadas se comparten en dos partes.</p></div><div class="filters"><input id="query" type="search" placeholder="Buscar d�a o tema" aria-label="Buscar d�a o tema"><select id="reader" aria-label="Filtrar por voz"><option value="">Todas las voces</option>${[...new Set(days.flatMap(d=>[d.reader,d.secondReader].filter(Boolean)))].sort((a,b)=>a.localeCompare(b,"es")).map(name=>`<option value="${safe(name)}">${safe(name)}</option>`).join("")}</select></div></div>
+      document.title="Portal de lectores · Ronda 15 | Circuleños";
+      app.innerHTML=`<section class="hero"><span class="leaf" aria-hidden="true"></span><div class="eyebrow">Dibuja el Círculo · Ronda 15</div><h1>Una vida con propósito</h1><p>Portal de preparación para las voces de nuestra comunidad. Cada hoja abre una jornada: tema, lector, imagen y espacio para incorporar la lectura y el audio cuando están disponibles.</p><div class="hero-meta"><span>1 de enero al 9 de febrero de 2027</span><span>40 días</span><span>15 voces · 3 intervenciones por persona</span></div></section>
+      <div class="notice"><span>Esta es la ronda actual. Conservamos las lecturas de <i>Oraciones peligrosas</i> en su propio archivo.</span><a href="ronda15-introduccion.html">Introducción · 29 de diciembre</a> <a href="ronda14-lectores.html#inicio">Abrir Ronda 14</a></div>
+      <div class="sectionhead"><div><h2>Las hojas de la ronda</h2><p>Busca un día, un tema o una voz. Cinco jornadas se comparten en dos partes.</p></div><div class="filters"><input id="query" type="search" placeholder="Buscar día o tema" aria-label="Buscar día o tema"><select id="reader" aria-label="Filtrar por voz"><option value="">Todas las voces</option>${[...new Set(days.flatMap(d=>[d.reader,d.secondReader].filter(Boolean)))].sort((a,b)=>a.localeCompare(b,"es")).map(name=>`<option value="${safe(name)}">${safe(name)}</option>`).join("")}</select></div></div>
       <p id="result-count" class="carddate" aria-live="polite"></p><div id="grid" class="grid"></div>
-      <footer>Portal de preparaci�n � Ronda 15 � Circule�os y Circule�as</footer>`;
+      <footer>Portal de preparación · Ronda 15 · Circuleños y Circuleñas</footer>`;
       document.querySelector("#query").addEventListener("input",updateGrid);
       document.querySelector("#reader").addEventListener("change",updateGrid);
       updateGrid();
@@ -136,35 +144,35 @@
       const reader=document.querySelector("#reader").value;
       const visible=days.filter(d=>(!reader || d.reader===reader || d.secondReader===reader) && (!q || [String(d.day),pad(d.day),d.title,d.reader,d.secondReader||""].some(x=>x.toLocaleLowerCase("es").includes(q))));
       document.querySelector("#result-count").textContent=`${visible.length} de 40 jornadas`;
-      document.querySelector("#grid").innerHTML=visible.length ? visible.map(d=>`<a class="card" href="#dia-${d.day}" aria-label="D�a ${d.day}: ${safe(d.title)}. ${safe(d.reader)}${d.secondReader? " y "+safe(d.secondReader):""}"><span class="cardnum">D�a ${pad(d.day)}</span><span class="cardtitle">${safe(d.title)}</span><span class="carddate">${safe(date(d.day))}</span><div class="voices">?? ${voiceText(d)}</div></a>`).join("") : '<div class="empty">No hay jornadas que coincidan con esa b�squeda.</div>';
+      document.querySelector("#grid").innerHTML=visible.length ? visible.map(d=>`<a class="card" href="#dia-${d.day}" aria-label="Día ${d.day}: ${safe(d.title)}. ${safe(d.reader)}${d.secondReader? " y "+safe(d.secondReader):""}"><span class="cardnum">Día ${pad(d.day)}</span><span class="cardtitle">${safe(d.title)}</span><span class="carddate">${safe(date(d.day))}</span><div class="voices">${voiceText(d)}</div></a>`).join("") : '<div class="empty">No hay jornadas que coincidan con esa búsqueda.</div>';
     }
     function renderDay(n){
       const d=days.find(item=>item.day===n);
       if(!d){location.hash="#inicio";return}
-      document.title=`D�a ${n} � ${d.title} | Ronda 15`;
-      app.innerHTML=`<a class="back" href="#inicio"> Volver a las 40 jornadas</a>
-      <div class="day-top"><div><div class="eyebrow" style="color:var(--teal)">Ronda 15 � D�a ${pad(n)}</div><h1>${safe(d.title)}</h1><p class="carddate">Un d�a, una hoja de nuestro �rbol.</p></div><div class="datebox"><strong>${safe(date(n))}</strong>Una vida con prop�sito</div></div>
-      <div class="voice-list"><span class="voice-chip"><small>${d.secondReader?"Parte I �":"Voz �"}</small>${safe(d.reader)}</span>${d.secondReader?`<span class="voice-chip"><small>Parte II �</small>${safe(d.secondReader)}</span>`:""}</div>
+      document.title=`Día ${n} · ${d.title} | Ronda 15`;
+      app.innerHTML=`<a class="back" href="#inicio">← Volver a las 40 jornadas</a>
+      <div class="day-top"><div><div class="eyebrow" style="color:var(--teal)">Ronda 15 · Día ${pad(n)}</div><h1>${safe(d.title)}</h1><p class="carddate">Un día, una hoja de nuestro árbol.</p></div><div class="datebox"><strong>${safe(date(n))}</strong>Una vida con propósito</div></div>
+      <div class="voice-list"><span class="voice-chip"><small>${d.secondReader?"Parte I ·":"Voz ·"}</small>${safe(d.reader)}</span>${d.secondReader?`<span class="voice-chip"><small>Parte II ·</small>${safe(d.secondReader)}</span>`:""}</div>
       <div class="day-layout"><article class="sheet">
-        <figure class="day-art"><img src="${art(n)}" alt="${safe(d.motif)}" loading="eager"><figcaption>${safe(d.motif)} � Ilustraci�n sin texto para acompa�ar esta jornada.</figcaption></figure>
-        <div class="runorder"><b>Guion del d�a</b><span>La Palabra</span><span>Lectura</span><span>Para mi vida</span><span>Oraci�n</span><span>Dibuja el c�rculo</span></div>
-        <section class="block"><h2>?? La Palabra</h2><p class="hint">La referencia b�blica y su traducci�n se incorporar�n tras cotejarlas con el ejemplar y los materiales del d�a.</p></section>
-        <section class="block"><h2>?? Lectura del libro</h2><p>Rick Warren, <i>Una vida con prop�sito</i>, edici�n ampliada � D�a ${pad(n)}: ${safe(d.title)}.</p><p class="hint">Las p�ginas y el punto de corte se confirmar�n con el libro. ${d.secondReader?"Esta jornada tiene dos partes; cada voz tendr� su tramo indicado aqu� antes de grabar.":"La voz asignada preparar� la lectura completa de esta jornada."}</p></section>
-        <section class="block"><h2>?? �Qu� significa para mi vida?</h2><p>Al leer �${safe(d.title)}�, �qu� estoy descubriendo sobre mi manera de vivir y qu� paso concreto puedo dar hoy? Espacio para la reflexi�n original de acompa�amiento.</p></section>
-        <section class="block"><h2>?? Mi oraci�n</h2><p>Espacio para una oraci�n original nacida de la lectura, con palabras propias y una invitaci�n a conversar con Dios.</p></section>
-        <section class="block"><h2>? Dibuja el c�rculo</h2><div class="circle"><strong>Ejercicio en preparaci�n</strong><p>Traza un c�rculo y coloca en su centro una palabra que te dej� el tema �${safe(d.title)}�. Dibuja una hoja que salga del c�rculo y anota en ella una acci�n sencilla para practicar durante esta jornada. Podr� quedarse en tu libreta personal.</p></div></section>
-        <section class="audio video"><h2>?? Video de estudio del libro � QR</h2><p>Este espacio re�ne el recurso complementario que indica el c�digo QR del libro para esta jornada.</p>${videoMarkup(d)}</section>
-        <section class="audio"><h2>?? Escucha y camina</h2><p>${d.secondReader?"Los audios de ambas partes":"El audio de esta lectura"} se incorporar�${d.secondReader?"n":""} aqu� cuando ${d.secondReader?"est�n listos":"est� listo"}. Tambi�n se reservar� espacio para los videos de acompa�amiento de la ronda.</p></section>
-        <div class="nav">${n>1?`<a href="#dia-${n-1}"> D�a anterior</a>`:""}<a class="mainnav" href="#inicio">40 d�as</a>${n<40?`<a href="#dia-${n+1}">Siguiente d�a </a>`:""}</div>
-      </article><aside class="side"><h2>Gu�a para la voz</h2><p><b>Asignaci�n:</b> ${voiceText(d)}</p><ol><li>Consulta el cap�tulo del d�a en tu propio ejemplar de la edici�n ampliada.</li><li>Confirma las p�ginas y, si hay dos partes, acuerda el punto de relevo con la coordinaci�n.</li><li>Verifica la cita b�blica y menciona la traducci�n que leas.</li><li>Graba con tu voz a un ritmo claro. Luego se integrar�n el audio y el acompa�amiento de la jornada.</li></ol><p class="bookref">Fuente del libro: Rick Warren, <i>Una vida con prop�sito</i>, edici�n ampliada. Las reflexiones y ejercicios del portal son acompa�amiento original de Circule�os y Circule�as.</p><div class="nav"><a href="${site}/#ronda15-dia-${n}" target="_blank" rel="noopener">Ver este d�a en el sitio ?</a></div></aside></div>
-      <footer>Portal de preparaci�n � Ronda 15 � Circule�os y Circule�as</footer>`;
+        <figure class="day-art"><img src="${art(n)}" alt="${safe(d.motif)}" loading="eager"><figcaption>${safe(d.motif)} · Ilustración sin texto para acompañar esta jornada.</figcaption></figure>
+        <div class="runorder"><b>Guion del día</b><span>La Palabra</span><span>Lectura</span><span>Para mi vida</span><span>Oración</span><span>Dibuja el círculo</span></div>
+        <section class="block"><h2>La Palabra</h2><p class="hint">La referencia bíblica y su traducción se incorporarán tras cotejarlas con el ejemplar y los materiales del día.</p></section>
+        <section class="block"><h2>Lectura del libro</h2><p>Rick Warren, <i>Una vida con propósito</i>, edición ampliada · Día ${pad(n)}: ${safe(d.title)}.</p><p class="hint">Las páginas y el punto de corte se confirmarán con el libro. ${d.secondReader?"Esta jornada tiene dos partes; cada voz tendrá su tramo indicado aquí antes de grabar.":"La voz asignada preparará la lectura completa de esta jornada."}</p></section>
+        <section class="block"><h2>¿Qué significa para mi vida?</h2><p>Al leer «${safe(d.title)}», ¿qué estoy descubriendo sobre mi manera de vivir y qué paso concreto puedo dar hoy? Espacio para la reflexión original de acompañamiento.</p></section>
+        <section class="block"><h2>Mi oración</h2><p>Espacio para una oración original nacida de la lectura, con palabras propias y una invitación a conversar con Dios.</p></section>
+        <section class="block"><h2>Dibuja el círculo</h2><div class="circle"><strong>Ejercicio de acompañamiento</strong><p>Traza un círculo y coloca en su centro una palabra que te dejó el tema «${safe(d.title)}». Dibuja una hoja que salga del círculo y anota en ella una acción sencilla para practicar durante esta jornada. Podrá quedarse en tu libreta personal.</p></div></section>
+        <section class="audio video"><h2>Video de estudio del libro · QR</h2><p>Este espacio reúne el recurso complementario que indica el código QR del libro para esta jornada.</p>${videoMarkup(d)}</section>
+        <section class="audio"><h2>Escucha y camina</h2><p>Las grabaciones de cada voz se incorporarán aquí cuando estén listas.</p><div class="audio-slots">${audioMarkup(d.reader,d.secondReader?"Parte I":"Lectura del día",d.audioUrl)}${d.secondReader?audioMarkup(d.secondReader,"Parte II",d.secondAudioUrl):""}</div></section>
+        <div class="nav">${n>1?`<a href="#dia-${n-1}">← Día anterior</a>`:""}<a class="mainnav" href="#inicio">40 días</a>${n<40?`<a href="#dia-${n+1}">Siguiente día →</a>`:""}</div>
+      </article><aside class="side"><h2>Guía para la voz</h2><p><b>Asignación:</b> ${voiceText(d)}</p><ol><li>Consulta el capítulo del día en tu propio ejemplar de la edición ampliada.</li><li>Confirma las páginas y, si hay dos partes, acuerda el punto de relevo con la coordinación.</li><li>Verifica la cita bíblica y menciona la traducción que leas.</li><li>Graba con tu voz a un ritmo claro. Luego se integrarán el audio y el acompañamiento de la jornada.</li></ol><p class="bookref">Fuente del libro: Rick Warren, <i>Una vida con propósito</i>, edición ampliada. Las reflexiones y ejercicios del portal son acompañamiento original de Circuleños y Circuleñas.</p><div class="nav"><a href="${site}/#ronda15-dia-${n}" target="_blank" rel="noopener">Ver este día en el sitio</a></div></aside></div>
+      <footer>Portal de preparación · Ronda 15 · Circuleños y Circuleñas</footer>`;
       window.scrollTo(0,0);
     }
     function render(){
       const match=/^#dia-(\d+)$/.exec(location.hash);
       if(match)renderDay(Number(match[1]));else renderHome();
     }
-    fetch("ronda15-lectores-data.json").then(response=>{if(!response.ok)throw Error("No se pudo cargar el plan");return response.json()}).then(data=>{days=data;window.addEventListener("hashchange",render);render()}).catch(()=>{app.innerHTML='<div class="empty" role="alert">No se pudo cargar el plan de lecturas. Recarga la p�gina para intentarlo nuevamente.</div>'});
+    fetch("ronda15-lectores-data.json").then(response=>{if(!response.ok)throw Error("No se pudo cargar el plan");return response.json()}).then(data=>{days=data;window.addEventListener("hashchange",render);render()}).catch(()=>{app.innerHTML='<div class="empty" role="alert">No se pudo cargar el plan de lecturas. Recarga la página para intentarlo nuevamente.</div>'});
   </script>
 </body>
 </html>
