@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#184b43">
-  <meta name="description" content="Portal de preparación de las 15 voces de Una vida con propósito, Ronda 15 de Dibuja el Círculo.">
+  <meta name="description" content="Portal de preparación de las voces de Una vida con propósito, Ronda 15 de Dibuja el Círculo.">
   <title>Portal de lectores · Ronda 15 | Circuleños</title>
   <style>
     :root {
@@ -135,7 +135,7 @@
     const voiceText = d => d.secondReader ? `${safe(d.reader)} <span class="part">(I)</span> · ${safe(d.secondReader)} <span class="part">(II)</span>` : safe(d.reader);
     function renderHome(){
       document.title="Portal de lectores · Ronda 15 | Circuleños";
-      app.innerHTML=`<section class="hero"><span class="leaf" aria-hidden="true"></span><div class="eyebrow">Dibuja el Círculo · Ronda 15</div><h1>Una vida con propósito</h1><p>Portal de preparación para las voces de nuestra comunidad. Cada hoja abre una jornada: tema, lector, imagen y espacio para incorporar la lectura y el audio cuando están disponibles.</p><div class="hero-meta"><span>1 de enero al 9 de febrero de 2027</span><span>40 días</span><span>15 voces · 3 intervenciones por persona</span></div></section>
+      app.innerHTML=`<section class="hero"><span class="leaf" aria-hidden="true"></span><div class="eyebrow">Dibuja el Círculo · Ronda 15</div><h1>Una vida con propósito</h1><p>Portal de preparación para las voces de nuestra comunidad. Cada hoja abre una jornada: tema, lector, imagen y espacio para incorporar la lectura y el audio cuando están disponibles.</p><div class="hero-meta"><span>1 de enero al 9 de febrero de 2027</span><span>40 días</span><span>16 voces · 45 intervenciones</span></div></section>
       <div class="notice"><span>Esta es la ronda actual. Conservamos las lecturas de <i>Oraciones peligrosas</i> en su propio archivo.</span><a href="ronda15-introduccion.html">Introducción · 29 de diciembre</a> <a href="ronda14-lectores.html#inicio">Abrir Ronda 14</a></div>
       <div class="sectionhead"><div><h2>Las hojas de la ronda</h2><p>Busca un día, un tema o una voz. Cinco jornadas se comparten en dos partes.</p></div><div class="filters"><input id="query" type="search" placeholder="Buscar día o tema" aria-label="Buscar día o tema"><select id="reader" aria-label="Filtrar por voz"><option value="">Todas las voces</option>${[...new Set(days.flatMap(d=>[d.reader,d.secondReader].filter(Boolean)))].sort((a,b)=>a.localeCompare(b,"es")).map(name=>`<option value="${safe(name)}">${safe(name)}</option>`).join("")}</select></div></div>
       <p id="result-count" class="carddate" aria-live="polite"></p><div id="grid" class="grid"></div>
