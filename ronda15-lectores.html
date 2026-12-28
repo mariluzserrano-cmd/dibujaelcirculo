@@ -81,7 +81,7 @@
     .circle strong{font-size:10px;color:#9b6843;letter-spacing:.1em;text-transform:uppercase}
     .audio{background:#f0f5f2;border:1px solid var(--line);border-radius:16px;padding:18px;margin:20px 0}
     .audio h2{font-size:23px;color:var(--pine);margin:0 0 7px}.audio p{margin:0;color:var(--muted);font-size:13px}
-    .audio.video{background:#edf5f1}.audio.video a{display:inline-block;margin-top:13px;padding:9px 15px;border-radius:99px;background:var(--pine);color:white;font-size:12px;font-weight:800;text-decoration:none}.audio.video p+p{margin-top:10px}
+    .audio.video{background:#edf5f1}.video-frame{position:relative;aspect-ratio:16/9;margin:14px 0;border-radius:12px;overflow:hidden;background:#173b35}.video-frame iframe{width:100%;height:100%;border:0}.audio.video a{display:inline-block;margin-top:13px;padding:9px 15px;border-radius:99px;background:var(--pine);color:white;font-size:12px;font-weight:800;text-decoration:none}.audio.video p+p{margin-top:10px}
     .side{position:sticky;top:18px}.side h2{font-size:21px;color:var(--pine);margin:0 0 9px}.side p,.side li{font-size:12px;color:#4e6157}
     .side ol{padding-left:19px}.side li{margin:10px 0}.bookref{border-top:1px solid var(--line);padding-top:16px;margin-top:19px}
     .nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:23px}.nav a{display:inline-block;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:99px;color:var(--pine);font-weight:800;font-size:11px;padding:9px 14px}
@@ -111,8 +111,12 @@
     const safe = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
     const pad = n => String(n).padStart(2,"0");
     const date = n => new Intl.DateTimeFormat("es-PR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(2027,0,n)));
-    const art = n => `${site}/assets/ronda15/dia-${pad(n)}.${n===1?"png":"jpg"}`;
+    const art = n => n===2 ? "assets/ronda15/dia-02.png" : `${site}/assets/ronda15/dia-${pad(n)}.${n===1?"png":"jpg"}`;
     const videoMarkup = d => {
+      if(d.day===2){
+        const id="xAx7E3IKeYY";
+        return '<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="Video complementario del día 2 · No eres un accidente" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a href="https://youtu.be/'+id+'" target="_blank" rel="noopener noreferrer">Abrir el video en YouTube</a>';
+      }
       try {
         const url = new URL(d.qrVideoUrl || "");
         if (!["https:","http:"].includes(url.protocol)) throw Error("Enlace no disponible");
@@ -146,6 +150,11 @@
       document.querySelector("#result-count").textContent=`${visible.length} de 40 jornadas`;
       document.querySelector("#grid").innerHTML=visible.length ? visible.map(d=>`<a class="card" href="#dia-${d.day}" aria-label="Día ${d.day}: ${safe(d.title)}. ${safe(d.reader)}${d.secondReader? " y "+safe(d.secondReader):""}"><span class="cardnum">Día ${pad(d.day)}</span><span class="cardtitle">${safe(d.title)}</span><span class="carddate">${safe(date(d.day))}</span><div class="voices">${voiceText(d)}</div></a>`).join("") : '<div class="empty">No hay jornadas que coincidan con esa búsqueda.</div>';
     }
+    const day2Word = `<p><b>Versículo para recordar:</b> «Yo soy tu Creador. Te cuidé aun antes de que nacieras». <span class="carddate">Isaías 44:2 (PAR), citado en la edición utilizada del libro, p. 30.</span></p><p><b>Punto de reflexión:</b> No soy un accidente.</p>`;
+    const day2Reading = `<p>Rick Warren, <i>Una vida con propósito</i>, edición ampliada · Día 2, «No eres un accidente», pp. 26–29. Lee el capítulo completo en tu ejemplar. Al llegar a la p. 30, lee el apartado «Pensando en mi propósito»: punto de reflexión, versículo para recordar y pregunta para considerar.</p><p class="hint">Carla tiene esta jornada completa. El audio de su lectura se incorporará aquí cuando esté grabado.</p>`;
+    const day2Life = `<p>Hay rasgos de mi historia, de mi cuerpo o de mi manera de ser que quizá he mirado como errores. Este capítulo me invita a detenerme ante una posibilidad distinta: mi valor no depende de encajar en la expectativa de otra persona.</p><p>Al volver a la pregunta de «Pensando en mi propósito», puedo nombrar con honestidad una parte de mí que me cuesta aceptar. No necesito negar lo que dolió ni resolverlo todo hoy. Puedo empezar por mirarla con menos dureza y preguntarme cómo cuidarla.</p>`;
+    const day2Prayer = `<p>Dios, ayúdame a mirar mi historia con verdad y ternura. Muéstrame la dignidad de lo singular que hay en mí y enséñame a cuidar con amor aquello que aún me cuesta aceptar. Amén.</p>`;
+    const day2Circle = `<strong>Ejercicio · De la raíz a la hoja</strong><p>Dibuja un círculo y, dentro, una semilla con una raíz y una hoja. Junto a la <b>raíz</b>, escribe una parte de tu personalidad, historia o aspecto físico que te ha costado aceptar. No hace falta compartirla. Sobre la <b>hoja</b>, escribe una cualidad, posibilidad o cuidado que deseas cultivar a partir de quien eres.</p><p>Traza una línea entre la raíz y la hoja y completa en el borde: <b>«Hoy cuidaré esta parte de mí cuando…»</b>. Anota un gesto pequeño y concreto. Si todavía no puedes decir «la acepto», puedes escribir «estoy aprendiendo a mirarla con ternura».</p>`;
     function renderDay(n){
       const d=days.find(item=>item.day===n);
       if(!d){location.hash="#inicio";return}
@@ -156,11 +165,11 @@
       <div class="day-layout"><article class="sheet">
         <figure class="day-art"><img src="${art(n)}" alt="${safe(d.motif)}" loading="eager"><figcaption>${safe(d.motif)} · Ilustración sin texto para acompañar esta jornada.</figcaption></figure>
         <div class="runorder"><b>Guion del día</b><span>La Palabra</span><span>Lectura</span><span>Para mi vida</span><span>Oración</span><span>Dibuja el círculo</span></div>
-        <section class="block"><h2>La Palabra</h2><p class="hint">La referencia bíblica y su traducción se incorporarán tras cotejarlas con el ejemplar y los materiales del día.</p></section>
-        <section class="block"><h2>Lectura del libro</h2><p>Rick Warren, <i>Una vida con propósito</i>, edición ampliada · Día ${pad(n)}: ${safe(d.title)}.</p><p class="hint">Las páginas y el punto de corte se confirmarán con el libro. ${d.secondReader?"Esta jornada tiene dos partes; cada voz tendrá su tramo indicado aquí antes de grabar.":"La voz asignada preparará la lectura completa de esta jornada."}</p></section>
-        <section class="block"><h2>¿Qué significa para mi vida?</h2><p>Al leer «${safe(d.title)}», ¿qué estoy descubriendo sobre mi manera de vivir y qué paso concreto puedo dar hoy? Espacio para la reflexión original de acompañamiento.</p></section>
-        <section class="block"><h2>Mi oración</h2><p>Espacio para una oración original nacida de la lectura, con palabras propias y una invitación a conversar con Dios.</p></section>
-        <section class="block"><h2>Dibuja el círculo</h2><div class="circle"><strong>Ejercicio de acompañamiento</strong><p>Traza un círculo y coloca en su centro una palabra que te dejó el tema «${safe(d.title)}». Dibuja una hoja que salga del círculo y anota en ella una acción sencilla para practicar durante esta jornada. Podrá quedarse en tu libreta personal.</p></div></section>
+        <section class="block"><h2>La Palabra</h2>${n===2?day2Word:'<p class="hint">La referencia bíblica y su traducción se incorporarán tras cotejarlas con el ejemplar y los materiales del día.</p>'}</section>
+        <section class="block"><h2>Lectura del libro</h2>${n===2?day2Reading:`<p>Rick Warren, <i>Una vida con propósito</i>, edición ampliada · Día ${pad(n)}: ${safe(d.title)}.</p><p class="hint">Las páginas y el punto de corte se confirmarán con el libro. ${d.secondReader?"Esta jornada tiene dos partes; cada voz tendrá su tramo indicado aquí antes de grabar.":"La voz asignada preparará la lectura completa de esta jornada."}</p>`}</section>
+        <section class="block"><h2>¿Qué significa para mi vida?</h2>${n===2?day2Life:`<p>Al leer «${safe(d.title)}», ¿qué estoy descubriendo sobre mi manera de vivir y qué paso concreto puedo dar hoy? Espacio para la reflexión original de acompañamiento.</p>`}</section>
+        <section class="block"><h2>Mi oración</h2>${n===2?day2Prayer:"<p>Espacio para una oración original nacida de la lectura, con palabras propias y una invitación a conversar con Dios.</p>"}</section>
+        <section class="block"><h2>Dibuja el círculo</h2><div class="circle">${n===2?day2Circle:`<strong>Ejercicio de acompañamiento</strong><p>Traza un círculo y coloca en su centro una palabra que te dejó el tema «${safe(d.title)}». Dibuja una hoja que salga del círculo y anota en ella una acción sencilla para practicar durante esta jornada. Podrá quedarse en tu libreta personal.</p>`}</div></section>
         <section class="audio video"><h2>Video de estudio del libro · QR</h2><p>Este espacio reúne el recurso complementario que indica el código QR del libro para esta jornada.</p>${videoMarkup(d)}</section>
         <section class="audio"><h2>Escucha y camina</h2><p>Las grabaciones de cada voz se incorporarán aquí cuando estén listas.</p><div class="audio-slots">${audioMarkup(d.reader,d.secondReader?"Parte I":"Lectura del día",d.audioUrl)}${d.secondReader?audioMarkup(d.secondReader,"Parte II",d.secondAudioUrl):""}</div></section>
         <div class="nav">${n>1?`<a href="#dia-${n-1}">← Día anterior</a>`:""}<a class="mainnav" href="#inicio">40 días</a>${n<40?`<a href="#dia-${n+1}">Siguiente día →</a>`:""}</div>
