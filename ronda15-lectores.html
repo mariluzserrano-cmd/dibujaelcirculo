@@ -212,7 +212,7 @@
       const match=/^#dia-(\d+)$/.exec(location.hash);
       if(match)renderDay(Number(match[1]));else renderHome();
     }
-    fetch("ronda15-lectores-data.json").then(response=>{if(!response.ok)throw Error("No se pudo cargar el plan");return response.json()}).then(data=>{days=data;window.addEventListener("hashchange",render);render()}).catch(()=>{app.innerHTML='<div class="empty" role="alert">No se pudo cargar el plan de lecturas. Recarga la página para intentarlo nuevamente.</div>'});
+    fetch("ronda15-lectores-data.json?v=36d8c8d6").then(response=>{if(!response.ok)throw Error("No se pudo cargar el plan");return response.json()}).then(data=>{days=data;window.addEventListener("hashchange",render);render()}).catch(()=>{app.innerHTML='<div class="empty" role="alert">No se pudo cargar el plan de lecturas. Recarga la página para intentarlo nuevamente.</div>'});
   </script>
 </body>
 </html>
