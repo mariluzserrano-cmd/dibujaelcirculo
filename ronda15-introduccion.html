@@ -29,7 +29,7 @@ main{max-width:1120px;margin:auto;padding:clamp(20px,4vw,50px) 20px 80px}
 .card p{margin:0 0 1em}
 .audio{background:linear-gradient(130deg,var(--forest),#337f7c);color:white}
 .audio h2{color:white}
-.audio .pending{border:1px solid #ffffff80;border-radius:14px;padding:18px 22px;background:#ffffff17}
+.audio iframe{border:0;border-radius:8px;max-width:100%;background:white}.audio a{color:white}\n.pact{display:flex;align-items:center;gap:clamp(20px,4vw,45px)}.pact .player{width:min(270px,100%);flex-shrink:0}.pact video{display:block;width:100%;height:auto;max-height:480px;aspect-ratio:9/16;border-radius:16px;background:#172d29}.pact button{display:grid;place-items:center;width:100%;aspect-ratio:9/16;border:0;border-radius:16px;cursor:pointer;color:#fff;background:linear-gradient(#18352c88,#18352cbb),url('assets/ronda15/introduccion-29-dic-2026.png') center/cover;font:700 1.1rem system-ui;padding:20px}.pact .copy{max-width:58ch}\n@media(max-width:750px){.pact{flex-direction:column;align-items:flex-start}.pact .player{width:min(250px,75vw)}}
 .exercise{border-left:5px solid var(--gold)}
 .source{font-size:14px;line-height:1.55;color:#4e625b}
 footer{max-width:1120px;margin:0 auto;padding:0 20px 35px;color:#596b65;font-size:14px}
@@ -48,8 +48,22 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px 35px;color:#596b65;font-siz
 <p>Durante la ronda tendremos nuestro propio ejemplar a mano. Leeremos un capítulo por día, escucharemos las voces de la comunidad y anotaremos lo que cada jornada nos mueva a pensar, orar o practicar. El libro propone detenernos en una idea, un versículo y una pregunta; nuestro ejercicio «Dibuja el círculo» será una respuesta original de la comunidad a cada lectura.</p>
 <p>Hoy puedes preparar una libreta y escoger un momento del día para leer. Si deseas caminar junto a otra persona, invítala a conversar contigo durante la ronda. El 31 de diciembre compartiremos nuestro pacto comunitario, y el 1 de enero comenzaremos con el día 1, en la voz de Mariluz.</p>
 </section>
-<section class="card audio" aria-labelledby="escucha"><div class="eyebrow" style="color:#f6d987">La voz del círculo</div><h2 id="escucha">Escucha la introducción</h2><p>Lectura: Mariluz Serrano Ortiz</p><div class="pending" role="status">El audio se incorporará aquí cuando esté grabado. Mientras tanto, puedes leer la introducción en tu propio ejemplar.</div><!-- AUDIO_R15_INTRO: sustituir el aviso por un reproductor HTML5 y enlace alternativo cuando Mariluz proporcione el archivo o URL. --></section>
+<section class="card audio" aria-labelledby="escucha"><div class="eyebrow" style="color:#f6d987">La voz del círculo</div><h2 id="escucha">Escucha la introducción</h2><p>Lectura: Mariluz Serrano Ortiz</p><iframe title="Audio de la introducción en la voz de Mariluz" src="https://vocaroo.com/embed/16yhWGOxc4bz?autoplay=0" width="300" height="60" loading="lazy" allow="autoplay"></iframe><p><a href="https://voca.ro/16yhWGOxc4bz" target="_blank" rel="noopener noreferrer">Abrir el audio si no aparece el reproductor</a></p></section>
+<section class="card" aria-labelledby="pacto"><div class="eyebrow">Un compromiso compartido</div><h2 id="pacto">Hagamos nuestro pacto</h2><div class="pact"><div class="player"><button id="play-pact" type="button" aria-label="Reproducir el video del pacto de Mariluz">▶ Ver a Mariluz firmar su pacto</button><video id="pact-video" controls playsinline poster="assets/ronda15/introduccion-29-dic-2026.png" aria-label="Mariluz firma el pacto de la Ronda 15" hidden></video><p id="pact-error" role="alert" hidden>No pudimos cargar el video. Inténtalo de nuevo.</p></div><div class="copy"><p>Mariluz firma su pacto para caminar estos cuarenta días. Si deseas hacerlo también, busca la página «Mi pacto» en tu libro, escribe tu nombre y el de alguien que pueda acompañarte. Puedes guardar este momento para ti o compartirlo con el círculo.</p><p>Que cada firma sea una forma sencilla de decir: aquí estoy, dispuesto a descubrir y vivir mi propósito.</p></div></div></section>
 <section class="card exercise" aria-labelledby="dibuja"><div class="eyebrow">Un paso para comenzar</div><h2 id="dibuja">Dibuja el círculo</h2><p>Dibuja un círculo abierto en tu libreta. En el centro escribe una pregunta que quisieras llevar a estos cuarenta días. En el borde anota el nombre de una persona con quien te gustaría caminar, si deseas hacerlo. Deja el círculo abierto: no necesitas tener todas las respuestas hoy.</p><p>Puedes guardar este ejercicio para ti; compartirlo es opcional.</p></section>
-<section class="card source" aria-labelledby="origen"><h2 id="origen">Procedencia</h2><p>Lectura del apartado «Una jornada con propósito. Cómo aprovechar este libro al máximo», en Rick Warren, <cite>Una vida con propósito: ¿Para qué estoy aquí en la tierra?</cite>, edición ampliada, Editorial Vida, pp. 11–14 de la edición utilizada por Mariluz. Texto de acompañamiento y ejercicio originales de Circuleños y Circuleñas. Ilustración original creada para la Ronda 15.</p><p>El texto íntegro de la lectura se encuentra en el libro guía de cada participante.</p></section>
+<section class="card source" aria-labelledby="origen"><h2 id="origen">Procedencia</h2><p>Lectura del apartado «Una jornada con propósito. Cómo aprovechar este libro al máximo», en Rick Warren, <cite>Una vida con propósito: ¿Para qué estoy aquí en la tierra?</cite>, edición ampliada, Editorial Vida, pp. 11–14 de la edición utilizada por Mariluz. Texto de acompañamiento y ejercicio originales de Circuleños y Circuleñas. Ilustración original creada para la Ronda 15. Video del pacto: Mariluz Serrano Ortiz.</p><p>El texto íntegro de la lectura se encuentra en el libro guía de cada participante.</p></section>
 </main><footer>© 2026 Dra. Mariluz Serrano Ortiz · Circuleños y Circuleñas</footer>
-</body></html>
+<script>
+document.getElementById("play-pact").addEventListener("click",async function(){
+  const button=this,video=document.getElementById("pact-video"),error=document.getElementById("pact-error");
+  button.disabled=true;button.textContent="Cargando el video…";error.hidden=true;
+  try{
+    const base="https://dibujaelcirculo.temaparafilosofar.com/assets/ronda15/pacto-mariluz.mp4.";
+    const responses=await Promise.all(["001","002"].map(n=>fetch(base+n)));
+    if(responses.some(r=>!r.ok))throw new Error("Falta una parte");
+    const buffers=await Promise.all(responses.map(r=>r.arrayBuffer()));
+    video.src=URL.createObjectURL(new Blob(buffers,{type:"video/mp4"}));
+    button.hidden=true;video.hidden=false;video.play();
+  }catch(e){error.hidden=false;button.disabled=false;button.textContent="▶ Reintentar video del pacto"}
+});
+</script></body></html>
