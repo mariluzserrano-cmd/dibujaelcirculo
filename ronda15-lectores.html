@@ -112,7 +112,7 @@
     const safe = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
     const pad = n => String(n).padStart(2,"0");
     const date = n => new Intl.DateTimeFormat("es-PR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(2027,0,n)));
-    const art = n => [2,3,4].includes(n) ? `assets/ronda15/dia-${pad(n)}.png` : `${site}/assets/ronda15/dia-${pad(n)}.${n===1?"png":"jpg"}`;
+    const art = n => `${site}/assets/ronda15/dia-${pad(n)}.${n<=3?"png":"jpg"}`;
     const videoMarkup = d => {
       if([1,2,3,4,5,6].includes(d.day)){
         const id=d.day===1?"OHV-2v3eQbM":d.day===2?"xAx7E3IKeYY":d.day===3?"XQHqda_EpQI":d.day===4?"wuMzDAqLT3w":d.day===5?"OSG_wFQMNIE":"HjryYMgokfQ";
